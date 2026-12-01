@@ -97,6 +97,7 @@ inetutils
 intel-media-driver
 iwd
 jfsutils
+jq
 just
 kitty
 less
