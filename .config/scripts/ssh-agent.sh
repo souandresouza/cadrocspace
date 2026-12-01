@@ -8,7 +8,9 @@
 
 set -uo pipefail
 
-SOCK="${SSH_AUTH_SOCK:-${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/ssh-agent.sock}"
+SOCK="${SSH_AUTH_SOCK:-$HOME/.ssh/agent.sock}"
+mkdir -p "$(dirname "$SOCK")"
+chmod 700 "$(dirname "$SOCK")"
 
 if [[ "${1:-}" == "--env" ]]; then
     printf 'export SSH_AUTH_SOCK=%q\n' "$SOCK"
