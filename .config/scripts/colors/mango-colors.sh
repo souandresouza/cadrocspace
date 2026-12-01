@@ -1,6 +1,6 @@
 #!/bin/sh
 # ~/.config/scripts/colors/mango-colors.sh
-# Gera ~/.config/mango/theme.conf a partir da paleta do wallpaper (ruwall/pywal).
+# Gera ~/.config/mango/theme.conf a partir da paleta do wallpaper (pywal).
 # Chamado pelo run-scripts.sh. O theme.conf versionado é só o fallback inicial.
 
 COLORS_FILE="$HOME/.cache/wal/colors.css"

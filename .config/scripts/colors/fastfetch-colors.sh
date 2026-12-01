@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # ~/.config/scripts/colors/fastfetch-colors.sh
 # Regenera a configuração do fastfetch de forma neutra (logo da distro e
-# informações do sistema). A paleta do terminal vem do wal/ruwall, então o
+# informações do sistema). A paleta do terminal vem do wal, então o
 # fastfetch acompanha o tema automaticamente.
 
 set -eu

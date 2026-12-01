@@ -245,30 +245,23 @@ Atalhos úteis:
 - `SUPER+P` — recarrega a Waybar
 - `SUPER+K` — abre/fecha a central de notificações do SwayNC
 
-## Cores e tema dinâmico (pywal ou ruwall)
+## Cores e tema dinâmico (pywal)
 
 O script `~/.config/scripts/run-scripts.sh` gera a paleta a partir do wallpaper
-e roda **todos** os scripts de `~/.config/scripts/colors/`, atualizando as cores
-de Waybar, Kitty, Fuzzel, SwayNC, Swaylock, Cava, Zathura, Fastfetch, do próprio
-mangowm (`theme.conf`) e do calendário da Waybar (os hex dentro de
-`waybar/config.jsonc`).
-
-Sem `PALETTE_TOOL`, ele usa a primeira ferramenta disponível: **ruwall** e,
-se não houver, **pywal** (`wal`):
+com o **pywal** (`wal`) e roda **todos** os scripts de
+`~/.config/scripts/colors/`, atualizando as cores de Waybar, Kitty, Fuzzel,
+SwayNC, Swaylock, Cava, Zathura, Fastfetch, do próprio mangowm (`theme.conf`) e
+do calendário da Waybar (os hex dentro de `waybar/config.jsonc`).
 
 ```sh
 ~/.config/scripts/run-scripts.sh
 ~/.config/scripts/run-scripts.sh ~/.config/wallpapers/default-dark.png
 ```
 
-Para forçar uma ferramenta específica:
+O `PALETTE_TOOL` existe apenas como sobrescrita pontual; o fluxo padrão usa
+sempre o pywal.
 
-```sh
-PALETTE_TOOL=wal ~/.config/scripts/run-scripts.sh
-PALETTE_TOOL=ruwall ~/.config/scripts/run-scripts.sh
-```
-
-Sem ruwall/pywal, os arquivos de `defaults/` continuam valendo como fallback
+Sem pywal, os arquivos de `defaults/` continuam valendo como fallback
 (semeados pelo `deploy.sh`); o `random-wallpaper.sh` ainda troca o papel de
 parede, mas aborta ao tentar regenerar a paleta.
 
@@ -364,9 +357,10 @@ O [ruwall](https://github.com/souandresouza/ruwall) é um port em Rust do
 `pywal`. Ele gera a paleta a partir do wallpaper e aplica nos aplicativos
 (via scripts deste repositório).
 
-**É totalmente opcional.** O `install.sh` padrão não o instala. Sem ele, os
-arquivos de cor versionados servem de fallback. Se quiser tema dinâmico sem
-compilar o ruwall, use o `pywal` com `PALETTE_TOOL=wal`.
+**É totalmente opcional e não faz parte do fluxo padrão**, que usa o pywal.
+O `install.sh` padrão não o instala. Sem ele, os arquivos de cor versionados
+servem de fallback. Se quiser usá-lo no lugar do pywal, instale e rode o
+pipeline com `PALETTE_TOOL=ruwall`.
 
 Instalação pelo repositório:
 
@@ -381,6 +375,7 @@ Ou manualmente:
 git clone https://github.com/souandresouza/ruwall ~/ruwall
 cd ~/ruwall
 cargo build --release
+mkdir -p ~/.local/bin
 install -m755 target/release/ruwall ~/.local/bin/ruwall
 ```
 
@@ -389,6 +384,7 @@ Uso básico:
 ```sh
 ruwall -i ~/Imagens/wallpapers/meu-wallpaper.jpg
 ruwall -R
+PALETTE_TOOL=ruwall ~/.config/scripts/run-scripts.sh
 ```
 
 Os caches ficam em `~/.cache/wal/`.

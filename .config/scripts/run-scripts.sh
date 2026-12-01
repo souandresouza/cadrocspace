@@ -8,7 +8,7 @@
 #   run-scripts.sh <imagem>     # gera a paleta a partir da imagem
 #   PALETTE_TOOL=wal run-scripts.sh ...
 #
-# A paleta é gravada em ~/.cache/wal (ruwall ou pywal). Depois, cada script em
+# A paleta é gravada em ~/.cache/wal pelo pywal. Depois, cada script em
 # colors/ reescreve o tema do app correspondente e recarrega o app quando
 # necessário.
 
@@ -33,19 +33,8 @@ if [[ ! -f "$WALLPAPER" ]]; then
     exit 1
 fi
 
-# Ferramenta de paleta: PALETTE_TOOL explícito ou autodetecção (ruwall/wal).
-PALETTE_TOOL="${PALETTE_TOOL:-}"
-if [[ -z "$PALETTE_TOOL" ]]; then
-    if command -v ruwall >/dev/null 2>&1 || [[ -x "$HOME/.local/bin/ruwall" ]]; then
-        PALETTE_TOOL=ruwall
-    elif command -v wal >/dev/null 2>&1; then
-        PALETTE_TOOL=wal
-    else
-        echo "run-scripts: nenhuma ferramenta de paleta encontrada" >&2
-        echo "  instale o pywal (wal) ou o ruwall, ou defina PALETTE_TOOL" >&2
-        exit 1
-    fi
-fi
+# Ferramenta de paleta: pywal por padrão; PALETTE_TOOL permite sobrescrever.
+PALETTE_TOOL="${PALETTE_TOOL:-wal}"
 
 if command -v "$PALETTE_TOOL" >/dev/null 2>&1; then
     PALETTE="$(command -v "$PALETTE_TOOL")"
@@ -53,6 +42,7 @@ elif [[ -x "$HOME/.local/bin/$PALETTE_TOOL" ]]; then
     PALETTE="$HOME/.local/bin/$PALETTE_TOOL"
 else
     echo "run-scripts: $PALETTE_TOOL não encontrado" >&2
+    echo "  instale o pywal (pacote python-pywal) ou defina PALETTE_TOOL" >&2
     exit 1
 fi
 

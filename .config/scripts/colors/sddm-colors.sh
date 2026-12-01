@@ -4,7 +4,7 @@
 # =============================================================================
 #
 # Gera ~/.local/state/cadrocspace/sddm/theme.conf a partir da paleta do
-# wallpaper (pywal/ruwall: ~/.cache/wal/colors.css) e do estado do tema
+# wallpaper (pywal: ~/.cache/wal/colors.css) e do estado do tema
 # (~/.local/state/cadrocspace/state/state.env: ACCENT_COLOR/FONT_FAMILY).
 #
 # O arquivo gerado contém só as chaves controladas pelo Cadroc. O instalador do

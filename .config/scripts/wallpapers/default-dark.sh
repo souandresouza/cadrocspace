@@ -4,7 +4,7 @@
 # =============================================================================
 #
 # Cria um fundo escuro com dois brilhos radiais suaves: laranja no canto
-# inferior direito e azul no superior esquerdo. O ruwall extrai a paleta
+# inferior direito e azul no superior esquerdo. O pywal extrai a paleta
 # dessa imagem, então as cores dos apps acompanham o wallpaper.
 #
 # Uso:

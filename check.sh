@@ -38,10 +38,10 @@ if [[ "$CHECK_DEPS" -eq 1 ]]; then
     REQUIRED=(
         mmsg waybar swaync fuzzel swaybg swayidle swaylock
         grim slurp wl-copy cliphist jq wlr-randr rsync notify-send
-        kitty wlsunset sddm
+        kitty wlsunset sddm wal
     )
     # Ferramentas pessoais/opcionais.
-    OPTIONAL=(wal ruwall cadrocfile magick)
+    OPTIONAL=(ruwall cadrocfile magick)
 
     printf 'Dependências obrigatórias:\n'
     for cmd in "${REQUIRED[@]}"; do

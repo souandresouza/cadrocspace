@@ -1,6 +1,6 @@
 /* ~/.config/waybar/style.css
  * As cores vêm de colors-waybar.css, gerado pelo run-scripts.sh a partir da
- * paleta do wallpaper (pywal/ruwall).
+ * paleta do wallpaper (pywal).
  */
 
 @import url("colors-waybar.css");
@@ -108,7 +108,7 @@ tooltip label {
     padding: 0 16px;
     border-radius: 9px;
     /* Sem degradê: fundo sólido da paleta + texto de contraste garantido.
-     * O par background/foreground do pywal/ruwall sempre tem contraste,
+     * O par background/foreground do pywal sempre tem contraste,
      * então o relógio fica nítido com qualquer wallpaper. */
     background-color: @color0;
     background-image: none;
