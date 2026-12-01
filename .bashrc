@@ -2,7 +2,7 @@
 # ~/.bashrc
 #
 
-# Binários locais do usuário (ruwall, cadrocfile, etc.)
+# Binários locais do usuário (cadrocfile, etc.)
 export PATH="$HOME/.local/bin:$PATH"
 
 # If not running interactively, don't do anything

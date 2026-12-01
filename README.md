@@ -7,7 +7,7 @@ Fuzzel, Kitty e os scripts de apoio usados no dia a dia.
 O repositório cobre as configurações principais do ambiente mangowm — não
 apenas `~/.config/mango`.
 
-> **cadrocfile e ruwall são opcionais.** O `install.sh` padrão não instala
+> **cadrocfile é opcional.** O `install.sh` padrão não instala
 > nenhum dos dois. Veja as seções específicas mais abaixo.
 
 ## Captura
@@ -68,8 +68,8 @@ fica fora do git e é semeado vazio pelo `deploy.sh` (veja
   usa `mmsg`, etc.).
 - **`.config/scripts/`** — scripts compartilhados: lock, screenshot, gravação,
   wallpaper, clipboard, cores e utilitários.
-- **`~/.local/bin/`** — apenas binários/ferramentas pessoais (`ruwall`,
-  `cadrocfile`, etc.), nunca cópias de scripts versionados.
+- **`~/.local/bin/`** — apenas binários/ferramentas pessoais (`cadrocfile`, etc.),
+  nunca cópias de scripts versionados.
 
 Os binds apontam para o caminho canônico `~/.config/scripts/...`.
 
@@ -350,44 +350,6 @@ cd ~/cadrocfile
 ```
 
 As configurações do cadrocfile ficam em `~/.config/cadrocfile/`.
-
-## ruwall (opcional)
-
-O [ruwall](https://github.com/souandresouza/ruwall) é um port em Rust do
-`pywal`. Ele gera a paleta a partir do wallpaper e aplica nos aplicativos
-(via scripts deste repositório).
-
-**É totalmente opcional e não faz parte do fluxo padrão**, que usa o pywal.
-O `install.sh` padrão não o instala. Sem ele, os arquivos de cor versionados
-servem de fallback. Se quiser usá-lo no lugar do pywal, instale e rode o
-pipeline com `PALETTE_TOOL=ruwall`.
-
-Instalação pelo repositório:
-
-```sh
-cd ~/cadrocspace
-./install.sh --ruwall
-```
-
-Ou manualmente:
-
-```sh
-git clone https://github.com/souandresouza/ruwall ~/ruwall
-cd ~/ruwall
-cargo build --release
-mkdir -p ~/.local/bin
-install -m755 target/release/ruwall ~/.local/bin/ruwall
-```
-
-Uso básico:
-
-```sh
-ruwall -i ~/Imagens/wallpapers/meu-wallpaper.jpg
-ruwall -R
-PALETTE_TOOL=ruwall ~/.config/scripts/run-scripts.sh
-```
-
-Os caches ficam em `~/.cache/wal/`.
 
 ## Atualizando as listas de pacotes
 

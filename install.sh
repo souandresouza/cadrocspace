@@ -8,7 +8,6 @@
 #   ./install.sh --pacman        Instala apenas os pacotes oficiais
 #   ./install.sh --aur           Instala apenas os pacotes AUR
 #   ./install.sh --cadrocfile    OPCIONAL: clona/instala o cadrocfile
-#   ./install.sh --ruwall        OPCIONAL: clona/compila/instala o ruwall
 #   ./install.sh --services      Habilita os serviços de servicos.txt
 #   ./install.sh --firefox       Ajusta o file picker do Firefox para Wayland
 #   ./install.sh --dry-run       Mostra o que seria feito, sem alterar nada
@@ -21,8 +20,7 @@
 # A lista é o conjunto completo de pacotes explícitos do setup, não um
 # "mínimo funcional".
 #
-# cadrocfile e ruwall são OPCIONAIS: o install.sh padrão não instala nenhum
-# dos dois. Use --cadrocfile e/ou --ruwall se quiser esses extras.
+# cadrocfile é OPCIONAL: o install.sh padrão não instala. Use --cadrocfile se quiser.
 # =============================================================================
 
 set -euo pipefail
@@ -196,53 +194,6 @@ install_cadrocfile() {
 }
 
 # -----------------------------------------------------------------------------
-# RUWALL (OPCIONAL)
-# -----------------------------------------------------------------------------
-install_ruwall() {
-    local repo_dir="$HOME/ruwall"
-    local bin_out="$repo_dir/target/release/ruwall"
-
-    log "Instalando ruwall (OPCIONAL)..."
-    log "Sem o ruwall, os arquivos de cor versionados continuam servindo de fallback."
-
-    if [[ -d "$repo_dir" ]]; then
-        log "Repositório ruwall já existe em $repo_dir"
-    else
-        if [[ "$DRY_RUN" -eq 1 ]]; then
-            log "Clonaria https://github.com/souandresouza/ruwall.git em $repo_dir"
-        else
-            log "Clonando https://github.com/souandresouza/ruwall.git..."
-            git clone --depth 1 "https://github.com/souandresouza/ruwall.git" "$repo_dir"
-        fi
-    fi
-
-    if [[ "$DRY_RUN" -eq 1 ]]; then
-        log "Compilaria com: cargo build --release"
-        log "Instalaria em: $HOME/.local/bin/ruwall"
-        return
-    fi
-
-    ensure_cargo
-    mkdir -p "$HOME/.local/bin"
-
-    (
-        cd "$repo_dir"
-        log "Compilando ruwall (pode demorar alguns minutos)..."
-        cargo build --release
-    )
-
-    [[ -f "$bin_out" ]] || err "Binário não encontrado após compilação: $bin_out"
-    install -m755 "$bin_out" "$HOME/.local/bin/ruwall"
-    log "ruwall instalado em $HOME/.local/bin/ruwall"
-
-    if command -v ruwall >/dev/null 2>&1; then
-        log "Versão: $(ruwall -v 2>&1 | head -n1)"
-    else
-        warn "ruwall pode não estar no PATH. Verifique em ~/.local/bin"
-    fi
-}
-
-# -----------------------------------------------------------------------------
 # DEPENDÊNCIAS DE BUILD/AUR
 # -----------------------------------------------------------------------------
 check_build_deps() {
@@ -271,7 +222,7 @@ ensure_cargo() {
         return 0
     fi
 
-    warn "Rust/Cargo não encontrado. Necessário para compilar o ruwall."
+    warn "Rust/Cargo não encontrado. Necessário para compilar o cadrocfile."
     warn "Opções:"
     warn "  - rustup: curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh"
     warn "  - pacman: sudo pacman -S --needed rust"
@@ -289,7 +240,7 @@ ensure_cargo() {
                 sudo pacman -S --needed --noconfirm rust || warn "Falha ao instalar rust via pacman. Instale manualmente com rustup."
                 ;;
             *)
-                err "Instale Rust/Cargo para compilar o ruwall (use rustup ou pacman)."
+                err "Instale Rust/Cargo para compilar o cadrocfile (use rustup ou pacman)."
                 ;;
         esac
     else
@@ -342,7 +293,6 @@ while (($#)); do
         --pacman)     MODE="pacman" ;;
         --aur)        MODE="aur" ;;
         --cadrocfile) MODE="cadrocfile" ;;
-        --ruwall)     MODE="ruwall" ;;
         --services)   MODE="services" ;;
         --firefox)    MODE="firefox" ;;
         --dry-run)    DRY_RUN=1 ;;
@@ -357,7 +307,6 @@ case "$MODE" in
     pacman)     check_build_deps; install_pacman ;;
     aur)        check_build_deps; install_aur ;;
     cadrocfile) check_build_deps; install_cadrocfile ;;
-    ruwall)     check_build_deps; install_ruwall ;;
     services)   install_services ;;
     firefox)    install_firefox ;;
     lists)      regenerate_lists ;;
@@ -370,6 +319,6 @@ case "$MODE" in
         log "  1. ./deploy.sh              # copia as configs para ~/.config"
         log "  2. ./deploy.sh --generate   # opcional: gera as cores do wallpaper"
         log "  3. ./install.sh --services  # opcional: habilita serviços"
-        log "cadrocfile e ruwall NÃO foram instalados (são opcionais)."
+        log "cadrocfile NÃO foi instalado (opcional)."
         ;;
 esac
