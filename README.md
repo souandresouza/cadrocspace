@@ -31,7 +31,7 @@ cadrocspace/
 ├── servicos.txt            # Serviços systemd a habilitar
 ├── .bashrc                 # PATH de ~/.local/bin e aliases básicos
 ├── defaults/               # Fonte versionada dos arquivos gerados de tema
-│   ├── mango/              # theme.conf, waybar.jsonc, monitor.conf
+│   ├── mango/              # theme.conf, monitor.conf
 │   ├── waybar/ swaync/ fuzzel/ kitty/ swaylock/ zathura/ cava/
 └── .config/
     ├── mango/              # Config do mangowm
@@ -40,7 +40,6 @@ cadrocspace/
     │   ├── env.conf        # Variáveis de ambiente da sessão
     │   ├── rule.conf       # Regras de janelas e layer surfaces
     │   ├── theme.conf      # Cores do mangowm (gerado; semeado de defaults/)
-    │   ├── waybar.jsonc    # Waybar com os módulos mango/* (gerado; semeado)
     │   ├── emoji-list.txt
     │   └── scripts/        # Scripts exclusivos do mangowm (mango-keys.sh)
     ├── scripts/            # Scripts compartilhados (lock, record, wallpaper, ...)
@@ -50,7 +49,7 @@ cadrocspace/
     ├── swayidle/           # Bloqueio/suspensão por inatividade
     ├── swaylock/           # Tela de bloqueio
     ├── swaync/             # Notificações
-    ├── waybar/             # style.css e colors-waybar.css
+    ├── waybar/             # config.jsonc, style.css e colors-waybar.css (gerado)
     ├── cava/               # Visualizador de áudio (config, temas, shaders)
     ├── fastfetch/          # config.jsonc e ascii.txt
     ├── fuzzel/             # Launcher
@@ -156,10 +155,12 @@ O repositório guarda apenas a fonte em `defaults/`, e o `deploy.sh`:
 3. com `--generate`, roda `~/.config/scripts/run-scripts.sh` para renderizar
    tudo com a paleta do wallpaper atual.
 
-Gerados assim: `mango/theme.conf`, `mango/waybar.jsonc`,
-`mango/monitor.conf`, `waybar/colors-waybar.css`, `swaync/colors-swaync.css`,
+Gerados assim: `mango/theme.conf`, `mango/monitor.conf`,
+`waybar/colors-waybar.css`, `swaync/colors-swaync.css`,
 `fuzzel/colors-fuzzel.ini`, `kitty/colors-kitty.conf`, `swaylock/config`,
-`zathura/zathurarc` e `cava/themes/colors`.
+`zathura/zathurarc` e `cava/themes/colors`. Os hex do calendário dentro de
+`waybar/config.jsonc` também são reescritos pelo `run-scripts.sh`; o restante
+desse arquivo é versionado.
 
 Consequências práticas:
 
@@ -223,7 +224,7 @@ Alguns valores são específicos do hardware/uso da máquina de origem:
 
 ## Waybar
 
-A Waybar do mangowm fica em `~/.config/mango/waybar.jsonc` e usa os módulos
+A Waybar do mangowm fica em `~/.config/waybar/config.jsonc` e usa os módulos
 `mango/workspaces` e `mango/window` do `waybar-git`.
 
 O visual é definido por `~/.config/waybar/style.css` e
@@ -236,7 +237,7 @@ aparece enquanto há uma gravação ativa.
 O mangowm inicia a barra com:
 
 ```conf
-exec_once=waybar -c ~/.config/mango/waybar.jsonc -s ~/.config/waybar/style.css
+exec_once=waybar
 ```
 
 Atalhos úteis:
@@ -244,29 +245,32 @@ Atalhos úteis:
 - `SUPER+P` — recarrega a Waybar
 - `SUPER+K` — abre/fecha a central de notificações do SwayNC
 
-## Cores e tema dinâmico (ruwall ou pywal)
+## Cores e tema dinâmico (pywal ou ruwall)
 
 O script `~/.config/scripts/run-scripts.sh` gera a paleta a partir do wallpaper
-e atualiza as cores de Waybar, Kitty, Fuzzel, SwayNC, Swaylock, Cava, Zathura,
-do próprio mangowm (`theme.conf`) e do calendário da Waybar (os hex dentro de
-`mango/waybar.jsonc`).
+e roda **todos** os scripts de `~/.config/scripts/colors/`, atualizando as cores
+de Waybar, Kitty, Fuzzel, SwayNC, Swaylock, Cava, Zathura, Fastfetch, do próprio
+mangowm (`theme.conf`) e do calendário da Waybar (os hex dentro de
+`waybar/config.jsonc`).
 
-Por padrão ele usa o **ruwall**:
+Sem `PALETTE_TOOL`, ele usa a primeira ferramenta disponível: **ruwall** e,
+se não houver, **pywal** (`wal`):
 
 ```sh
 ~/.config/scripts/run-scripts.sh
 ~/.config/scripts/run-scripts.sh ~/.config/wallpapers/default-dark.png
 ```
 
-Se preferir o **pywal** (também opcional):
+Para forçar uma ferramenta específica:
 
 ```sh
 PALETTE_TOOL=wal ~/.config/scripts/run-scripts.sh
+PALETTE_TOOL=ruwall ~/.config/scripts/run-scripts.sh
 ```
 
 Sem ruwall/pywal, os arquivos de `defaults/` continuam valendo como fallback
-(semeados pelo `deploy.sh`) e o `random-wallpaper.sh` ainda troca o papel de
-parede, mas não regenera a paleta.
+(semeados pelo `deploy.sh`); o `random-wallpaper.sh` ainda troca o papel de
+parede, mas aborta ao tentar regenerar a paleta.
 
 O `random-wallpaper.sh` (`SUPER+H`) percorre todos os wallpapers da pasta antes
 de repetir qualquer um. O ciclo fica em
@@ -429,7 +433,7 @@ diagnóstico de cada caso.
   versionado. Outros wallpapers são pessoais e ficam fora do git.
 - **Arquivos de cor** (`colors-*`, `cava/themes/colors`, `zathurarc`,
   `swaylock/config`, `mango/theme.conf`) e os hex do calendário em
-  `mango/waybar.jsonc` são gerados pelo `run-scripts.sh` a partir do wallpaper.
+  `waybar/config.jsonc` são gerados pelo `run-scripts.sh` a partir do wallpaper.
   Eles ficam no repositório como fallback para o primeiro boot e são
   sobrescritos quando você troca o tema.
 - **Tela de bloqueio**: `swayidle` bloqueia após 5 minutos e suspende após 15

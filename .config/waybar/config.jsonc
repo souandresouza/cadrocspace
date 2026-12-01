@@ -1,6 +1,7 @@
 // ~/.config/waybar/config.jsonc
 // Barra do mangowm iniciada pelo `waybar` puro. Usa os modulos mango/* do
-// waybar-git e o style.css de ~/.config/waybar (que importa a paleta do pywal).
+// waybar-git e o style.css de ~/.config/waybar (que importa o
+// colors-waybar.css gerado pelo run-scripts.sh).
 {
     "layer": "top",
     "position": "top",
@@ -55,11 +56,11 @@
             "weeks-pos": "right",
             "on-scroll": 1,
             "format": {
-                "months":   "<span color='#a4c4c2'><b>{}</b></span>",
-                "days":     "<span color='#a4c4c2'>{}</span>",
-                "weeks":    "<span color='#728987'><b>W{}</b></span>",
-                "weekdays": "<span color='#728987'><b>{}</b></span>",
-                "today":    "<span color='#a4c4c2'><b><u>{}</u></b></span>"
+                "months":   "<span color='#8e80a7'><b>{}</b></span>",
+                "days":     "<span color='#8e80a7'>{}</span>",
+                "weeks":    "<span color='#8e80a7'><b>W{}</b></span>",
+                "weekdays": "<span color='#1FD03F'><b>{}</b></span>",
+                "today":    "<span color='#8e80a7'><b><u>{}</u></b></span>"
             }
         },
         "actions": {

@@ -1,10 +1,9 @@
 /* ~/.config/waybar/style.css
- * As cores vêm de ~/.cache/wal/colors-waybar.css, gerado pelo pywal/ruwall
- * a partir do wallpaper. O caminho relativo abaixo resolve, a partir de
- * ~/.config/waybar, para ~/.cache/wal/colors-waybar.css.
+ * As cores vêm de colors-waybar.css, gerado pelo run-scripts.sh a partir da
+ * paleta do wallpaper (pywal/ruwall).
  */
 
-@import url("../../.cache/wal/colors-waybar.css");
+@import url("colors-waybar.css");
 
 * {
     font-family: "JetBrainsMono Nerd Font", "Noto Sans Symbols 2", sans-serif;

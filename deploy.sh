@@ -38,7 +38,6 @@ TARGETS=(
 # semeados a partir de defaults/ para o ambiente funcionar sem paleta.
 GENERATED=(
     mango/theme.conf
-    mango/waybar.jsonc
     mango/monitor.conf
     waybar/colors-waybar.css
     swaync/colors-swaync.css
