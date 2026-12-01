@@ -1,14 +1,15 @@
-brave-bin
+# Pacotes AUR explícitos (baseado em: pacman -Qemq).
+# Instalados por: ./install.sh --aur
 lavat-git
 localsend
 mangowm-git
 mpv-full
 python-pywal
 swaylock-effects
+systemd-boot-manager
 tty-clock
 wal-telegram-git
 waybar-git
-wl-screenrec
 wshowkeys-git
 wvkbd
 yay-bin
