@@ -5,18 +5,13 @@
 
 COLORS_FILE="$HOME/.cache/wal/colors.css"
 WAYBAR_FILE="$HOME/.config/waybar/colors-waybar.css"
-CALENDAR_FILE="$HOME/.config/mango/waybar.jsonc"
+CALENDAR_FILE="$HOME/.config/waybar/config.jsonc"
 
 if [ ! -f "$COLORS_FILE" ]; then
     echo "ERRO: sem paleta em $COLORS_FILE"
     echo "Gere uma com:"
     echo "  ~/.config/scripts/run-scripts.sh            # usa o wallpaper atual"
     echo "  ~/.config/scripts/run-scripts.sh <imagem>   # de um arquivo"
-    echo "  (PALETTE_TOOL=wal volta ao pywal)"
-    echo "Sem paleta em ~/.cache/wal. Gere uma com:"
-    echo "  ~/.config/scripts/run-scripts.sh            # usa o wallpaper atual"
-    echo "  ~/.config/scripts/run-scripts.sh <imagem>   # de um arquivo"
-    echo "  (ou PALETTE_TOOL=wal para voltar ao pywal)"
     exit 1
 fi
 
@@ -125,8 +120,8 @@ cal_weekdays=$(pick_color 3.0 "$color1" "$color8" "$color7" "$foreground")
 cal_today=$(pick_color 4.5 "$color5" "$color7" "$foreground")
 
 # O calendário do relógio usa os mesmos tokens da paleta, mas em hex fixo dentro
-# do waybar.jsonc. Atualiza só os cinco campos do calendário, preservando o
-# restante do arquivo e as permissões originais.
+# do config.jsonc da Waybar. Atualiza só os cinco campos do calendário,
+# preservando o restante do arquivo e as permissões originais.
 update_calendar_colors() {
     [ -f "$CALENDAR_FILE" ] || return 0
 

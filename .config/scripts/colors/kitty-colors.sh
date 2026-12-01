@@ -5,6 +5,15 @@
 COLORS_FILE="$HOME/.cache/wal/colors.css"
 KITTY_FILE="$HOME/.config/kitty/colors-kitty.conf"
 
+if [ ! -f "$COLORS_FILE" ]; then
+    echo "ERRO: sem paleta em $COLORS_FILE"
+    echo "Gere uma com:"
+    echo "  ~/.config/scripts/run-scripts.sh            # usa o wallpaper atual"
+    echo "  ~/.config/scripts/run-scripts.sh <imagem>   # de um arquivo"
+    echo "  (PALETTE_TOOL=wal volta ao pywal)"
+    exit 1
+fi
+
 # Extrair cores do formato Pywal/CSS (--color0: #xxx;)
 extract_color() {
     grep -- "--color$1:" "$COLORS_FILE" | head -1 | awk -F': ' '{print $2}' | tr -d '; '
@@ -37,6 +46,13 @@ color15=$(extract_color 15)
 clean_color() {
     echo "$1" | tr -d '[]# '
 }
+
+# Verificar se as cores foram extraídas
+if [ -z "$color0" ] || [ -z "$background" ] || [ -z "$foreground" ] || [ -z "$cursor" ]; then
+    echo "ERRO: a paleta em $COLORS_FILE não tem cores utilizáveis."
+    echo "Regere com: ~/.config/scripts/run-scripts.sh"
+    exit 1
+fi
 
 mkdir -p "$(dirname "$KITTY_FILE")"
 
