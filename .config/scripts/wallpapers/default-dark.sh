@@ -32,6 +32,6 @@ fi
     -geometry +1050+420 -compose screen -composite \
     \( -size 1300x1300 radial-gradient:'#2f6fed'-'#000000' \) \
     -geometry -300-260 -compose screen -composite \
-    -blur 0x35 "$OUT"
+    -blur 0x35 -depth 8 -colorspace sRGB "$OUT"
 
 echo "wallpaper gerado: $OUT"

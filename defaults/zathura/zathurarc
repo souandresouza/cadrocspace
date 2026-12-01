@@ -12,21 +12,21 @@ set zoom-min 10
 set guioptions "s"
 
 set font "JetBrainsMono Nerd Font 12"
-set default-bg "#0b0f17"
-set default-fg "#8faadc"
+set default-bg "#0C1018"
+set default-fg "#8ca3cd"
 
-set statusbar-fg "#8faadc"
-set statusbar-bg "#0b0f17"
+set statusbar-fg "#8ca3cd"
+set statusbar-bg "#0C1018"
 
-set inputbar-bg "#0b0f17"
-set inputbar-fg "#c57241"
+set inputbar-bg "#0C1018"
+set inputbar-fg "#CB7543"
 
-set highlight-color "#19315e80"
-set highlight-active-color "#111e3780"
+set highlight-color "#203F7A80"
+set highlight-active-color "#BE6E4080"
 
 set recolor true
-set recolor-lightcolor "#8faadc"
-set recolor-darkcolor "#0b0f17"
+set recolor-lightcolor "#8ca3cd"
+set recolor-darkcolor "#0C1018"
 set recolor-reverse-video true
 #set recolor-keephue true
 
