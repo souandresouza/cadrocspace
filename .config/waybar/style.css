@@ -1,8 +1,10 @@
 /* ~/.config/waybar/style.css
- * As cores vêm de colors-waybar.css, gerado pelo ruwall a partir do wallpaper.
+ * As cores vêm de ~/.cache/wal/colors-waybar.css, gerado pelo pywal/ruwall
+ * a partir do wallpaper. O caminho relativo abaixo resolve, a partir de
+ * ~/.config/waybar, para ~/.cache/wal/colors-waybar.css.
  */
 
-@import url("colors-waybar.css");
+@import url("../../.cache/wal/colors-waybar.css");
 
 * {
     font-family: "JetBrainsMono Nerd Font", "Noto Sans Symbols 2", sans-serif;
@@ -16,13 +18,13 @@
 }
 
 window#waybar {
-    background-color: alpha(@background, 0.92);
+    background-color: alpha(@color0, 0.92);
     background-image: linear-gradient(to bottom,
-        alpha(@background, 0.96),
-        alpha(@background, 0.82));
+        alpha(@color0, 0.96),
+        alpha(@color0, 0.82));
     border: 1px solid alpha(@color3, 0.40);
     border-radius: 14px;
-    color: @foreground;
+    color: @color7;
     box-shadow: 0 3px 16px alpha(@color0, 0.65);
     transition: background-color .4s ease, border-color .4s ease;
 }
@@ -32,14 +34,14 @@ window#waybar.hidden {
 }
 
 tooltip {
-    background-color: alpha(@background, 0.98);
+    background-color: alpha(@color0, 0.98);
     border: 1px solid alpha(@color4, 0.65);
     border-radius: 10px;
     box-shadow: 0 4px 14px alpha(@color0, 0.60);
 }
 
 tooltip label {
-    color: @foreground;
+    color: @color7;
     padding: 6px;
 }
 
@@ -109,7 +111,7 @@ tooltip label {
     /* Sem degradê: fundo sólido da paleta + texto de contraste garantido.
      * O par background/foreground do pywal/ruwall sempre tem contraste,
      * então o relógio fica nítido com qualquer wallpaper. */
-    background-color: @background;
+    background-color: @color0;
     background-image: none;
     border: 1px solid alpha(@color5, 0.55);
     color: @foreground;
