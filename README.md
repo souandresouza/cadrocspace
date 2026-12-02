@@ -29,7 +29,7 @@ cadrocspace/
 ├── lista_pacman.txt        # Pacotes oficiais explícitos
 ├── lista_aur.txt           # Pacotes AUR explícitos
 ├── servicos.txt            # Serviços systemd a habilitar
-├── .bashrc                 # PATH de ~/.local/bin e aliases básicos
+├── .bashrc                 # PATH de ~/.local/bin e funções www/ddg
 ├── defaults/               # Fonte versionada dos arquivos gerados de tema
 │   ├── mango/              # theme.conf, monitor.conf
 │   ├── waybar/ swaync/ fuzzel/ kitty/ swaylock/ zathura/ cava/
@@ -67,7 +67,8 @@ fica fora do git e é semeado vazio pelo `deploy.sh` (veja
 - **`.config/mango/scripts/`** — só o que depende do mangowm (lê `bind.conf`,
   usa `mmsg`, etc.).
 - **`.config/scripts/`** — scripts compartilhados: lock, screenshot, gravação,
-  wallpaper, clipboard, cores e utilitários.
+  wallpaper, clipboard, cores, Wi-Fi (`wifi-best.sh`), detecção de teclado
+  (`detect-keyboard.py`) e utilitários.
 - **`~/.local/bin/`** — apenas binários/ferramentas pessoais (`cadrocfile`, etc.),
   nunca cópias de scripts versionados.
 

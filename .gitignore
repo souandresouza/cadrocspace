@@ -1,10 +1,12 @@
 # Backups criados pelo deploy.sh
 *.bak-*
 
-# Arquivos temporários
+# Arquivos temporários e caches
 *.tmp
 *~
 .DS_Store
+__pycache__/
+*.py[cod]
 
 # Wallpapers pessoais (só o default-dark.png é versionado)
 .config/wallpapers/*

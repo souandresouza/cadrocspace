@@ -6,6 +6,14 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ### Adicionado
 
+- `scripts/wifi-best.sh` e `scripts/wifi-best-autostart.sh`: conecta na rede
+  Wi-Fi salva com melhor sinal e só troca quando a atual fica fraca ou sem
+  internet. O autostart é chamado pelo `config.conf` do mango via `flock`
+  (log em `~/.cache/wifi-best.log`).
+- `scripts/detect-keyboard.py`: lista as teclas expostas pelo HID do teclado e,
+  opcionalmente, reconhece teclas em fotos com ImageMagick + Tesseract.
+- `.bashrc`: funções `www` (abre URL/termo no w3m) e `ddg` (busca no
+  DuckDuckGo).
 - `colors/sddm-colors.sh`: gera `~/.local/state/cadrocspace/sddm/theme.conf`
   (cores, fonte e wallpaper) para o tema de login do Cadroc, com contraste
   mínimo garantido (texto 7:1, secundário 6:1, botão 4.5:1) e sugestão do
@@ -50,6 +58,13 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ### Alterado
 
+- `.config/mango/config.conf`: inicia `wifi-best-autostart.sh` no `exec_once`.
+- `.config/mango/bind.conf`: `SUPER+SHIFT+O` abre o teclado virtual (`osk.sh`);
+  removidos os atalhos duplicados com `ALT` (`ALT+space`, `ALT+Return`,
+  `ALT+q`) e o bind de QR code (`SUPER+SHIFT+PRINT`).
+- `.config/kitty/kitty.conf`: `Ctrl+Shift+Y` abre a URL sob o cursor no w3m em
+  uma nova aba.
+- `lista_pacman.txt`: adicionados `terminus-font` e `w3m`.
 - `defaults/mango/waybar.jsonc`: tooltip do relógio passa a mostrar só o ano (`{:L%Y}`) em vez de ano e mês (`{:L%Y %B}`).
 - `scripts/exit.sh`: removido o ramo `hyprctl dispatch exit`; saída usa `mmsg dispatch quit` (mango) com fallback para `swaymsg`/`loginctl`.
 - `scripts/random-wallpaper.sh`: resolução do monitor vem de `mmsg get all-monitors` (IPC do mango), com fallback `wlr-randr`; removidos `hyprctl` e `xrandr`.
