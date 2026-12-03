@@ -91,6 +91,10 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ### Corrigido
 
+- `SUPER+V` (histórico do `cliphist`) ficava sempre vazio: o watcher
+  `wl-paste --watch cliphist store` não era iniciado. Agora o `exec_once` do
+  mango chama `scripts/cliphist-start.sh`, que evita watcher duplicado quando o
+  `cliphist.service` do pacote já está ativo.
 - `SHIFT+Print` não fazia nada: o bind chamava `screenshot.sh annotate`, mas o
   modo `annotate` não existia. O script agora captura a região com `slurp` e
   abre o `satty` para anotação, salvando e copiando o resultado.

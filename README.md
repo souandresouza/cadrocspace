@@ -325,6 +325,11 @@ O OCR copia o resultado para o clipboard e usa o `tesseract` (modelos
 recorre a `~/.local/share/tesseract/tessdata`. O `screenshot.sh` também tem um
 modo `qr` (requer `zbar`), mas ele não tem atalho padrão.
 
+O `SUPER+V` abre o histórico do `cliphist`, onde também aparece o texto do OCR e
+os demais itens copiados. O watcher (`wl-paste --watch cliphist store`) é
+iniciado por `cliphist-start.sh` no `exec_once` do mango (ou pelo
+`cliphist.service`, se estiver habilitado).
+
 O teclado virtual usa o `wvkbd` (AUR) e alterna com `SUPER+SHIFT+O`. Ele ajuda
 quando alguma tecla do notebook falha e também evita teclas físicas (útil
 contra keyloggers de hardware); não protege contra keylogger de software.
