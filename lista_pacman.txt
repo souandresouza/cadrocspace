@@ -1,9 +1,6 @@
-# Pacotes oficiais explícitos (baseado em: pacman -Qenq).
-# Instalados por: ./install.sh --pacman
 7zip
 accountsservice
 acpi
-adw-gtk-theme
 alsa-firmware
 alsa-plugins
 alsa-utils
@@ -72,16 +69,14 @@ glances
 glaze
 gpart
 gparted
-gpu-screen-recorder
-grim
 gst-libav
 gst-plugin-dav1d
 gst-plugin-pipewire
-gst-plugin-va
 gst-plugins-bad
 gst-plugins-base
 gst-plugins-good
 gst-plugins-ugly
+gst-plugin-va
 gvfs
 gvfs-afc
 gvfs-gphoto2
@@ -92,12 +87,12 @@ hdparm
 htop
 hwdetect
 hwinfo
+imagemagick
 imv
 inetutils
 intel-media-driver
 iwd
 jfsutils
-jq
 just
 kitty
 less
@@ -107,6 +102,7 @@ lib32-vulkan-radeon
 libdvdcss
 libgepub
 libgsf
+libheif
 libopenraw
 libreoffice-fresh
 libva-intel-driver
@@ -121,17 +117,19 @@ man-db
 man-pages
 materia-gtk-theme
 mdadm
+meld
 mesa
 mesa-utils
 meson
+micro
 mkinitcpio
 modemmanager
 mtools
 nano
 nano-syntax-highlighting
 netctl
-network-manager-applet
 networkmanager
+network-manager-applet
 networkmanager-openvpn
 nfs-utils
 nilfs-utils
@@ -171,7 +169,6 @@ python-pipx
 python-requests
 qbittorrent
 qt5ct
-qt6ct
 rclone
 realtime-privileges
 rebuild-detector
@@ -179,15 +176,14 @@ reflector
 ripgrep
 rsync
 rust
-s-nail
 satty
 scrcpy
 sddm
 sg3_utils
 shellcheck
 shfmt
-slurp
 smartmontools
+s-nail
 snapper
 sof-firmware
 speech-dispatcher
@@ -207,6 +203,8 @@ texinfo
 thunar
 thunar-archive-plugin
 thunar-media-tags-plugin
+thunar-shares-plugin
+thunar-vcs-plugin
 thunar-volman
 tlp
 tree
@@ -247,11 +245,9 @@ wine-mono
 winetricks
 wireplumber
 wl-clip-persist
-wlr-randr
 wlsunset
 wpa_supplicant
 wtype
-xdg-desktop-portal-wlr
 xdg-user-dirs
 xdg-utils
 xf86-video-amdgpu
