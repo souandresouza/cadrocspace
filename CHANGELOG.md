@@ -58,6 +58,10 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ### Alterado
 
+- `scripts/wallpapers/default-dark.sh`: wallpaper padrão passa a usar a paleta
+  roxo/magenta (`#100E16`, `#381848`, `#5A1D60`, `#9727A3`, `#CA45D0`) em vez
+  do laranja/azul; a imagem continua sendo gerada só com gradientes do
+  ImageMagick, sem arte de terceiros.
 - `.config/mango/config.conf`: inicia `wifi-best-autostart.sh` no `exec_once`.
 - `.config/mango/bind.conf`: `SUPER+SHIFT+O` abre o teclado virtual (`osk.sh`);
   removidos os atalhos duplicados com `ALT` (`ALT+space`, `ALT+Return`,
