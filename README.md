@@ -7,8 +7,8 @@ Fuzzel, Kitty e os scripts de apoio usados no dia a dia.
 O repositório cobre as configurações principais do ambiente mangowm — não
 apenas `~/.config/mango`.
 
-> **cadrocfile é opcional.** O `install.sh` padrão não instala
-> nenhum dos dois. Veja as seções específicas mais abaixo.
+> **cadrocfile é opcional.** O `install.sh` padrão não o instala.
+> Veja a seção [cadrocfile](#cadrocfile-opcional) mais abaixo.
 
 ## Captura
 
@@ -40,14 +40,17 @@ cadrocspace/
     │   ├── env.conf        # Variáveis de ambiente da sessão
     │   ├── rule.conf       # Regras de janelas e layer surfaces
     │   ├── theme.conf      # Cores do mangowm (gerado; semeado de defaults/)
+    │   ├── monitor.conf.example  # Exemplo de regras de monitor
     │   ├── emoji-list.txt
     │   └── scripts/        # Scripts exclusivos do mangowm (mango-keys.sh)
     ├── scripts/            # Scripts compartilhados (lock, record, wallpaper, ...)
     │   ├── colors/         # Geradores de cor por aplicativo
-    │   └── wallpapers/     # Geradores de wallpaper reproduzíveis
+    │   ├── lib/            # Biblioteca comum (convert-lib.sh)
+    │   ├── wallpapers/     # Geradores de wallpaper reproduzíveis
+    │   └── wvkbd/          # Build do teclado virtual pt-BR (build-ptbr.sh)
     ├── wallpapers/         # Wallpaper versionado (default-dark.png)
     ├── swayidle/           # Bloqueio/suspensão por inatividade
-    ├── swaylock/           # Tela de bloqueio
+    ├── swaylock/           # Tela de bloqueio (config gerado; semeado de defaults/)
     ├── swaync/             # Notificações
     ├── waybar/             # config.jsonc, style.css e colors-waybar.css (gerado)
     ├── cava/               # Visualizador de áudio (config, temas, shaders)
@@ -55,20 +58,21 @@ cadrocspace/
     ├── fuzzel/             # Launcher
     ├── kitty/              # Terminal
     ├── mpv/                # Player de vídeo (gpu-api=opengl; evita crash do RADV)
-    └── zathura/            # Leitor de PDF
+    └── zathura/            # Leitor de PDF (zathurarc gerado; semeado de defaults/)
 ```
 
-`~/.config/mango/monitor.conf` **não** está na árvore: é específico da máquina,
-fica fora do git e é semeado vazio pelo `deploy.sh` (veja
-[Monitores](#monitores)).
+`~/.config/mango/monitor.conf` e os arquivos gerados de tema (ex.:
+`swaylock/config`, `zathura/zathurarc`) **não** são versionados: ficam fora do
+git e são semeados pelo `deploy.sh` a partir de `defaults/` (veja
+[Monitores](#monitores) e [Arquivos gerados de tema](#arquivos-gerados-de-tema)).
 
 ### Organização dos scripts
 
 - **`.config/mango/scripts/`** — só o que depende do mangowm (lê `bind.conf`,
   usa `mmsg`, etc.).
 - **`.config/scripts/`** — scripts compartilhados: lock, screenshot, gravação,
-  wallpaper, clipboard, cores, Wi-Fi (`wifi-best.sh`), detecção de teclado
-  (`detect-keyboard.py`) e utilitários.
+  wallpaper, clipboard, cores, detecção de teclado (`detect-keyboard.py`),
+  agente SSH (`ssh-agent.sh`) e utilitários.
 - **`~/.local/bin/`** — apenas binários/ferramentas pessoais (`cadrocfile`, etc.),
   nunca cópias de scripts versionados.
 
@@ -110,12 +114,14 @@ cd ~/cadrocspace
 ./install.sh --dry-run   # confira as listas
 ./install.sh             # instala pacotes oficiais + AUR
 ./install.sh --services  # opcional: habilita os serviços de servicos.txt
+./install.sh --firefox   # opcional: file picker do Firefox no Wayland
 
 ./deploy.sh              # copia as configs para ~/.config
 ./deploy.sh --generate   # opcional: gera as cores a partir do wallpaper
 ```
 
-Depois saia da sessão e entre pelo SDDM escolhendo **Mango**. O arquivo de
+Use `--pacman` ou `--aur` para instalar apenas uma das partes. Depois saia da
+sessão e entre pelo SDDM escolhendo **Mango**. O arquivo de
 sessão `/usr/share/wayland-sessions/mango.desktop` é fornecido pelo pacote
 `mangowm-git`.
 
@@ -175,8 +181,9 @@ Consequências práticas:
 ## Monitores
 
 As regras de monitor são específicas da máquina e ficam em
-`~/.config/mango/monitor.conf` (fora do git, semeado vazio pelo deploy).
-Sem regras, o mango configura cada saída com o modo preferido.
+`~/.config/mango/monitor.conf` (fora do git, semeado a partir de
+`defaults/mango/monitor.conf`). Sem regras, o mango configura cada saída com o
+modo preferido.
 
 Para regras explícitas (resolução, taxa, posição, escala), rode:
 
@@ -196,12 +203,14 @@ de ajuste manual. A sintaxe completa está na
 Alguns valores são específicos do hardware/uso da máquina de origem:
 
 - **Monitores** — ficam em `~/.config/mango/monitor.conf` (fora do git). O
-  `deploy.sh` semeia o arquivo vazio e o mango detecta as telas sozinho; para
-  gerar regras explícitas a partir da sessão atual rode
+  `deploy.sh` semeia o exemplo de `defaults/mango/monitor.conf`; ajuste ou
+  regenere as regras a partir da sessão atual com
   `~/.config/scripts/detect-monitors.sh --write` e depois
   `mmsg dispatch reload_config`. Veja [Monitores](#monitores).
 - **Teclado** — `xkb_rules_layout=br` (Português do Brasil) em `config.conf`.
   Troque se necessário.
+- **Navegador** — `SUPER+B` abre o Firefox. Se preferir outro, troque a linha
+  correspondente em `bind.conf`.
 - **Bateria** — detectada automaticamente (primeira em
   `/sys/class/power_supply`). Waybar e `battery_tracker.sh` não fixam mais
   `BAT1`; para forçar outra, use `CADROC_BATTERY_DIR`.
@@ -215,13 +224,14 @@ Alguns valores são específicos do hardware/uso da máquina de origem:
   (KDE, GNOME, MATE ou XFCE), sem depender de um caminho fixo.
 - **Pastas de saída** — screenshots vão para `~/Imagens/Screenshots` e
   gravações para `~/Vídeos`. Crie os diretórios ou edite os scripts.
-- **fcitx5** — `env.conf` define variáveis de IM do fcitx5, mas o pacote não
-  está nas listas. Se não usar fcitx5, remova essas linhas ou instale-o.
-- **cadrocfile** — o bind `SUPER+E` chama `cadrocfile`. Se não usar o
-  gerenciador (ele é opcional), remova ou troque essa linha em `bind.conf`.
-- **Regras por monitor** — em `rule.conf`, regras de janela que citam
-  `monitor:eDP-1`/`monitor:HDMI-A-1` só valem em máquinas com esses nomes;
-  nas demais, o mango simplesmente ignora a regra e a janela abre onde estiver.
+- **fcitx5** — não vem instalado nem configurado: `env.conf` não define mais
+  variáveis de IM. Se usar fcitx5, instale-o e acrescente `GTK_IM_MODULE`,
+  `QT_IM_MODULE` e `XMODIFIERS` ao `env.conf`.
+- **cadrocfile** — é opcional e **não** tem bind padrão: `SUPER+E` abre o
+  Thunar. Se instalar o gerenciador, aponte um atalho próprio em `bind.conf`.
+- **Regras de janela** — em `rule.conf`, as regras usam `app_id` (Telegram,
+  Satty, blueman-manager, localsend, nmtui, pavucontrol) e não citam monitores
+  específicos; ajuste conforme os apps que você usa.
 
 ## Waybar
 
@@ -251,8 +261,10 @@ Atalhos úteis:
 O script `~/.config/scripts/run-scripts.sh` gera a paleta a partir do wallpaper
 com o **pywal** (`wal`) e roda **todos** os scripts de
 `~/.config/scripts/colors/`, atualizando as cores de Waybar, Kitty, Fuzzel,
-SwayNC, Swaylock, Cava, Zathura, Fastfetch, do próprio mangowm (`theme.conf`) e
-do calendário da Waybar (os hex dentro de `waybar/config.jsonc`).
+SwayNC, Swaylock, Cava, Zathura, Fastfetch, SDDM, do próprio mangowm
+(`theme.conf`) e do calendário da Waybar (os hex dentro de
+`waybar/config.jsonc`). Qbittorrent, Mako e Telegram também são atualizados
+quando instalados.
 
 ```sh
 ~/.config/scripts/run-scripts.sh
@@ -275,18 +287,22 @@ de repetir qualquer um. O ciclo fica em
 | Atalho | Ação |
 |:---|:---|
 | `SUPER+Return` | Kitty |
-| `SUPER+E` | cadrocfile (opcional) |
-| `SUPER+B` | Brave |
+| `SUPER+E` | Thunar |
+| `SUPER+B` | Firefox |
 | `SUPER+Space` | Fuzzel |
 | `SUPER+T` | Telegram |
 | `SUPER+W` | btop |
 | `SUPER+N` | nmtui |
 | `SUPER+S` | tty-clock |
-| `SUPER+D` | bluetui |
+| `SUPER+D` | blueman-manager |
 | `SUPER+Y` | yazi |
 | `SUPER+U` | Seletor de emoji |
+| `SUPER+I` | Converter imagens |
+| `SUPER+J` | Extrair frames de vídeo |
+| `SUPER+X` | Espelhar Android |
 | `SUPER+L` | Bloquear a tela |
 | `SUPER+P` | Recarregar a Waybar |
+| `SUPER+R` | Recarregar a config do mangowm |
 | `SUPER+K` | Central de notificações |
 | `SUPER+A` | Ver atalhos do mangowm |
 | `SUPER+C` | Color picker |
@@ -306,13 +322,13 @@ de repetir qualquer um. O ciclo fica em
 | `ALT+Print` | Screenshot do monitor |
 | `CTRL+Print` | Screenshot de uma região |
 | `SHIFT+Print` | Screenshot com anotação (satty) |
+| `CTRL+SHIFT+Print` | Screenshot da janela |
 | `SUPER+Print` | Extrair texto (OCR) de uma região |
-| `SUPER+SHIFT+Print` | Ler um QR code de uma região |
 
-O OCR e o QR copiam o resultado para o clipboard. O OCR usa o `tesseract`
-(modelos `por`/`eng`); o QR usa o `zbar`. Se os dados do tesseract não estiverem
-em `/usr/share/tessdata`, o script recorre a
-`~/.local/share/tesseract/tessdata`.
+O OCR copia o resultado para o clipboard e usa o `tesseract` (modelos
+`por`/`eng`); se os dados não estiverem em `/usr/share/tessdata`, o script
+recorre a `~/.local/share/tesseract/tessdata`. O `screenshot.sh` também tem um
+modo `qr` (requer `zbar`), mas ele não tem atalho padrão.
 
 O teclado virtual usa o `wvkbd` (AUR) e alterna com `SUPER+SHIFT+O`. Ele ajuda
 quando alguma tecla do notebook falha e também evita teclas físicas (útil
@@ -331,9 +347,9 @@ ser aberta com `SUPER+A`.
 O [cadrocfile](https://github.com/souandresouza/cadrocfile) é um gerenciador de
 arquivos GTK4 + Libadwaita.
 
-**É totalmente opcional.** O `install.sh` padrão não o instala. Se você não for
-usá-lo, remova ou troque o bind `SUPER+E`; o restante da configuração do
-mangowm continua normal.
+**É totalmente opcional.** O `install.sh` padrão não o instala e não há bind
+padrão para ele (`SUPER+E` abre o Thunar). Se instalar, adicione um atalho
+próprio em `bind.conf`; o restante da configuração do mangowm continua normal.
 
 Instalação pelo repositório:
 
