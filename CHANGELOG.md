@@ -91,6 +91,9 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ### Corrigido
 
+- `SHIFT+Print` não fazia nada: o bind chamava `screenshot.sh annotate`, mas o
+  modo `annotate` não existia. O script agora captura a região com `slurp` e
+  abre o `satty` para anotação, salvando e copiando o resultado.
 - `mpv` fechava ao passar o mouse na janela: `gpu-api=opengl` evita o SIGSEGV
   do `libvulkan_radeon` (RADV) ao renderizar o OSC/OSD com `gpu-next`/Vulkan
   (bug upstream mpv#18588).

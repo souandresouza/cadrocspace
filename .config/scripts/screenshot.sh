@@ -84,7 +84,7 @@ print("%d,%d %dx%d" % (int(d["x"]), int(d["y"]), w, h))
 
 # ========= HELP =========
 usage() {
-  echo "Uso: screenshot [all|monitor|region|window|ocr|qr]"
+  echo "Uso: screenshot [all|monitor|region|window|annotate|ocr|qr]"
   exit 1
 }
 
@@ -153,6 +153,34 @@ case "${1:-}" in
     fi
 
     capture window -g "$GEOM"
+    ;;
+
+  annotate)
+    MODE="annotate"
+    GEOM=$(slurp) || exit 0
+    [[ -n "$GEOM" ]] || exit 0
+
+    command -v satty >/dev/null || {
+      notify_error "Screenshot" "satty não encontrado (instale satty)"
+      exit 1
+    }
+
+    FILE="$DIR/screenshot_${MODE}_${TIMESTAMP}.png"
+    mkdir -p "$DIR"
+
+    if grim -g "$GEOM" -t ppm - | satty --filename - --output-filename "$FILE"; then
+      # Satty pode ser fechado sem salvar: nada a copiar/notificar.
+      [[ -f "$FILE" ]] || exit 0
+
+      wl-copy < "$FILE"
+      notify-send -i "$FILE" "Screenshot Capturada" "$MODE • $(basename "$FILE")"
+      echo "Salvo em: $FILE"
+    else
+      notify_error "Screenshot" "Falha ao abrir o satty"
+      exit 1
+    fi
+
+    exit 0
     ;;
 
   ocr)
