@@ -7,7 +7,6 @@
 #   ./install.sh                 Instala pacotes oficiais + AUR
 #   ./install.sh --pacman        Instala apenas os pacotes oficiais
 #   ./install.sh --aur           Instala apenas os pacotes AUR
-#   ./install.sh --cadrocfile    OPCIONAL: clona/instala o cadrocfile
 #   ./install.sh --services      Habilita os serviços de servicos.txt
 #   ./install.sh --firefox       Ajusta o file picker do Firefox para Wayland
 #   ./install.sh --dry-run       Mostra o que seria feito, sem alterar nada
@@ -19,8 +18,6 @@
 #
 # A lista é o conjunto completo de pacotes explícitos do setup, não um
 # "mínimo funcional".
-#
-# cadrocfile é OPCIONAL: o install.sh padrão não instala. Use --cadrocfile se quiser.
 # =============================================================================
 
 set -euo pipefail
@@ -153,47 +150,6 @@ install_services() {
 }
 
 # -----------------------------------------------------------------------------
-# CADROCFILE (OPCIONAL)
-# -----------------------------------------------------------------------------
-install_cadrocfile() {
-    local repo_dir="$HOME/cadrocfile"
-    local cadroc_install
-
-    log "Instalando cadrocfile (OPCIONAL)..."
-    log "Se você não usa cadrocfile, pode ignorar esta etapa e remover o bind SUPER+E."
-
-    if [[ -d "$repo_dir" ]]; then
-        log "Repositório cadrocfile já existe em $repo_dir"
-    else
-        if [[ "$DRY_RUN" -eq 1 ]]; then
-            log "Clonaria https://github.com/souandresouza/cadrocfile.git em $repo_dir"
-        else
-            log "Clonando https://github.com/souandresouza/cadrocfile.git..."
-            git clone --depth 1 "https://github.com/souandresouza/cadrocfile.git" "$repo_dir"
-        fi
-    fi
-
-    cadroc_install="$repo_dir/install.sh"
-    [[ -f "$cadroc_install" ]] || err "Script de instalação não encontrado: $cadroc_install"
-
-    if [[ "$DRY_RUN" -eq 1 ]]; then
-        log "Executaria: $cadroc_install (detectando binário vs source)"
-        return
-    fi
-
-    (
-        cd "$repo_dir"
-        bash "$cadroc_install" --prefix "${HOME}/.local"
-    )
-
-    if command -v cadrocfile >/dev/null 2>&1; then
-        log "cadrocfile instalado com sucesso: $(command -v cadrocfile)"
-    else
-        warn "cadrocfile pode não estar no PATH. Verifique em ~/.local/bin"
-    fi
-}
-
-# -----------------------------------------------------------------------------
 # DEPENDÊNCIAS DE BUILD/AUR
 # -----------------------------------------------------------------------------
 check_build_deps() {
@@ -215,39 +171,6 @@ check_build_deps() {
         warn "Dependências para build/AUR ausentes: ${missing[*]}"
         warn "Instale com: sudo pacman -S --needed ${missing[*]}"
     fi
-}
-
-ensure_cargo() {
-    if command -v cargo >/dev/null 2>&1; then
-        return 0
-    fi
-
-    warn "Rust/Cargo não encontrado. Necessário para compilar o cadrocfile."
-    warn "Opções:"
-    warn "  - rustup: curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh"
-    warn "  - pacman: sudo pacman -S --needed rust"
-
-    if have pacman && [[ "$(id -u)" -ne 0 ]]; then
-        if [[ "$DRY_RUN" -eq 1 ]]; then
-            log "[dry-run] Instalaria rust via pacman se necessário"
-            return 0
-        fi
-
-        read -r -p "[install.sh] Tentar instalar 'rust' via pacman agora? [y/N] " ans </dev/tty || ans="n"
-        case "$ans" in
-            [Yy]*)
-                log "Instalando rust..."
-                sudo pacman -S --needed --noconfirm rust || warn "Falha ao instalar rust via pacman. Instale manualmente com rustup."
-                ;;
-            *)
-                err "Instale Rust/Cargo para compilar o cadrocfile (use rustup ou pacman)."
-                ;;
-        esac
-    else
-        err "Instale Rust/Cargo (rustup ou pacman) e rode novamente."
-    fi
-
-    command -v cargo >/dev/null 2>&1 || err "cargo ainda não encontrado no PATH após tentativa de instalação."
 }
 
 # -----------------------------------------------------------------------------
@@ -292,7 +215,6 @@ while (($#)); do
     case "$1" in
         --pacman)     MODE="pacman" ;;
         --aur)        MODE="aur" ;;
-        --cadrocfile) MODE="cadrocfile" ;;
         --services)   MODE="services" ;;
         --firefox)    MODE="firefox" ;;
         --dry-run)    DRY_RUN=1 ;;
@@ -306,7 +228,6 @@ done
 case "$MODE" in
     pacman)     check_build_deps; install_pacman ;;
     aur)        check_build_deps; install_aur ;;
-    cadrocfile) check_build_deps; install_cadrocfile ;;
     services)   install_services ;;
     firefox)    install_firefox ;;
     lists)      regenerate_lists ;;
@@ -319,6 +240,5 @@ case "$MODE" in
         log "  1. ./deploy.sh              # copia as configs para ~/.config"
         log "  2. ./deploy.sh --generate   # opcional: gera as cores do wallpaper"
         log "  3. ./install.sh --services  # opcional: habilita serviços"
-        log "cadrocfile NÃO foi instalado (opcional)."
         ;;
 esac

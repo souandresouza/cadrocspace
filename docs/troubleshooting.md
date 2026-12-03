@@ -67,11 +67,11 @@ o seletor do frontend GTK atende.
 **Firefox: "Unhandled parent window type" ao abrir arquivo.**
 Em compositores não-GNOME o file picker via portal pode falhar. Desabilite o
 picker do portal nos perfis do Firefox com `./install.sh --firefox`. O navegador
-padrão do Cadroc é o Brave (`SUPER+B`); o Firefox é opcional.
+padrão do Cadroc é o Firefox (`SUPER+B`).
 
 **Atalho do navegador não abre.**
-O `SUPER+B` chama `brave`. Sem `brave-bin` instalado (está em `lista_aur.txt`)
-o atalho não faz nada. Confira com `command -v brave`.
+O `SUPER+B` chama `firefox`. Sem o pacote instalado (está em `lista_pacman.txt`)
+o atalho não faz nada. Confira com `command -v firefox`.
 
 ## Diagnóstico rápido
 

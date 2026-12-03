@@ -1,6 +1,6 @@
 # ~/.bashrc
 
-# Binários locais do usuário (cadrocfile, etc.)
+# Binários locais do usuário
 export PATH="$HOME/.local/bin:$PATH"
 
 # SSH agent persistente

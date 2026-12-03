@@ -6,10 +6,6 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ### Adicionado
 
-- `scripts/wifi-best.sh` e `scripts/wifi-best-autostart.sh`: conecta na rede
-  Wi-Fi salva com melhor sinal e só troca quando a atual fica fraca ou sem
-  internet. O autostart é chamado pelo `config.conf` do mango via `flock`
-  (log em `~/.cache/wifi-best.log`).
 - `scripts/detect-keyboard.py`: lista as teclas expostas pelo HID do teclado e,
   opcionalmente, reconhece teclas em fotos com ImageMagick + Tesseract.
 - `.bashrc`: funções `www` (abre URL/termo no w3m) e `ddg` (busca no
@@ -62,7 +58,6 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
   roxo/magenta (`#100E16`, `#381848`, `#5A1D60`, `#9727A3`, `#CA45D0`) em vez
   do laranja/azul; a imagem continua sendo gerada só com gradientes do
   ImageMagick, sem arte de terceiros.
-- `.config/mango/config.conf`: inicia `wifi-best-autostart.sh` no `exec_once`.
 - `.config/mango/bind.conf`: `SUPER+SHIFT+O` abre o teclado virtual (`osk.sh`);
   removidos os atalhos duplicados com `ALT` (`ALT+space`, `ALT+Return`,
   `ALT+q`) e o bind de QR code (`SUPER+SHIFT+PRINT`).
@@ -75,6 +70,9 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 - `scripts/color_picker.sh`: backend passou a ser `grim` + `slurp` + `imagemagick` (wlroots, sem Hyprland); conversão para HEX/RGB/HSV feita localmente, resultado copiado com `wl-copy`.
 - `.config/mango/rule.conf`: removida a layer rule específica do `hyprpicker`.
 - `lista_pacman.txt`: `hyprpicker` removido (pacote e `hyprutils` desinstalados do sistema).
+- `README.md`: atalhos, estrutura de scripts, monitores e arquivos gerados
+  atualizados; seção e referências ao cadrocfile removidas.
+- `screenshots/mango-waybar.png`: nova captura da sessão.
 
 ### Removido
 
@@ -82,8 +80,14 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 - `VIABILIDADE.md` saiu do repositório: era um documento interno de avaliação,
   não parte do projeto publicado. O conteúdo permanece no histórico do git.
 - Dependência de `hyprpicker` no conta-gotas; a stack não tem mais nada de Hyprland.
-- Bind `SUPER+SHIFT+B` (Firefox) e as `window_rule` exclusivas do Firefox: o
-  navegador padrão é o Brave, já coberto por `SUPER+B` e pelas regras genéricas.
+- `scripts/wifi-best.sh`, `scripts/wifi-best-autostart.sh` e o autostart em
+  `config.conf`: removidos por causarem desconexões e reconexões frequentes no
+  Wi-Fi (`Reason: 3=DEAUTH_LEAVING`). O NetworkManager volta a cuidar sozinho da
+  escolha da rede.
+- Referências ao `cadrocfile` (`README`, `install.sh --cadrocfile`, `check.sh` e
+  `.bashrc`): removidas; `SUPER+E` abre o Thunar.
+- Bind duplicado `SUPER+SHIFT+B` e as `window_rule` exclusivas do Firefox: o
+  navegador é aberto por `SUPER+B` e coberto pelas regras genéricas.
 
 ### Corrigido
 

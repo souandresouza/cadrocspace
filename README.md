@@ -7,12 +7,9 @@ Fuzzel, Kitty e os scripts de apoio usados no dia a dia.
 O repositório cobre as configurações principais do ambiente mangowm — não
 apenas `~/.config/mango`.
 
-> **cadrocfile é opcional.** O `install.sh` padrão não o instala.
-> Veja a seção [cadrocfile](#cadrocfile-opcional) mais abaixo.
-
 ## Captura
 
-![Mangowm com Waybar, cava, tty-clock, cmatrix e lavat](screenshots/mango-waybar.png)
+![Mangowm com Waybar](screenshots/mango-waybar.png)
 
 *Waybar do mangowm com a paleta gerada a partir do wallpaper atual.*
 
@@ -73,8 +70,8 @@ git e são semeados pelo `deploy.sh` a partir de `defaults/` (veja
 - **`.config/scripts/`** — scripts compartilhados: lock, screenshot, gravação,
   wallpaper, clipboard, cores, detecção de teclado (`detect-keyboard.py`),
   agente SSH (`ssh-agent.sh`) e utilitários.
-- **`~/.local/bin/`** — apenas binários/ferramentas pessoais (`cadrocfile`, etc.),
-  nunca cópias de scripts versionados.
+- **`~/.local/bin/`** — apenas binários/ferramentas pessoais, nunca cópias de
+  scripts versionados.
 
 Os binds apontam para o caminho canônico `~/.config/scripts/...`.
 
@@ -227,8 +224,6 @@ Alguns valores são específicos do hardware/uso da máquina de origem:
 - **fcitx5** — não vem instalado nem configurado: `env.conf` não define mais
   variáveis de IM. Se usar fcitx5, instale-o e acrescente `GTK_IM_MODULE`,
   `QT_IM_MODULE` e `XMODIFIERS` ao `env.conf`.
-- **cadrocfile** — é opcional e **não** tem bind padrão: `SUPER+E` abre o
-  Thunar. Se instalar o gerenciador, aponte um atalho próprio em `bind.conf`.
 - **Regras de janela** — em `rule.conf`, as regras usam `app_id` (Telegram,
   Satty, blueman-manager, localsend, nmtui, pavucontrol) e não citam monitores
   específicos; ajuste conforme os apps que você usa.
@@ -341,32 +336,6 @@ binário, o `ç` continua acessível pelo `Cmp` → `c`.
 
 A lista completa e sempre atualizada fica em `.config/mango/bind.conf` e pode
 ser aberta com `SUPER+A`.
-
-## cadrocfile (opcional)
-
-O [cadrocfile](https://github.com/souandresouza/cadrocfile) é um gerenciador de
-arquivos GTK4 + Libadwaita.
-
-**É totalmente opcional.** O `install.sh` padrão não o instala e não há bind
-padrão para ele (`SUPER+E` abre o Thunar). Se instalar, adicione um atalho
-próprio em `bind.conf`; o restante da configuração do mangowm continua normal.
-
-Instalação pelo repositório:
-
-```sh
-cd ~/cadrocspace
-./install.sh --cadrocfile
-```
-
-Ou manualmente:
-
-```sh
-git clone https://github.com/souandresouza/cadrocfile ~/cadrocfile
-cd ~/cadrocfile
-./install.sh
-```
-
-As configurações do cadrocfile ficam em `~/.config/cadrocfile/`.
 
 ## Atualizando as listas de pacotes
 

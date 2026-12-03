@@ -41,7 +41,7 @@ if [[ "$CHECK_DEPS" -eq 1 ]]; then
         kitty wlsunset sddm wal
     )
     # Ferramentas pessoais/opcionais.
-    OPTIONAL=(cadrocfile magick)
+    OPTIONAL=(magick)
 
     printf 'Dependências obrigatórias:\n'
     for cmd in "${REQUIRED[@]}"; do
