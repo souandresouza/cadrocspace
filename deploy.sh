@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # =============================================================================
-# deploy.sh -- copia as configurações do repositório para $HOME/.config
+# deploy.sh -- copia as configurações do repositório para $HOME/.config e $HOME
 # =============================================================================
 #
 # Uso:
@@ -29,8 +29,11 @@ CONFIG_DIR="${XDG_CONFIG_HOME:-$HOME/.config}"
 CACHE_DIR="${XDG_CACHE_HOME:-$HOME/.cache}/cadrocspace"
 TARGETS=(
     mango scripts swayidle wallpapers
-    cava fastfetch fuzzel kitty mpv swaylock swaync waybar zathura
+    cava fastfetch fuzzel kitty mako mpv swaylock swaync waybar zathura
 )
+
+# Arquivos soltos do $HOME versionados junto (fora de ~/.config).
+HOME_FILES=(.bashrc)
 
 # Arquivos de tema gerados a partir do wallpaper (run-scripts.sh).
 # A fonte versionada fica em defaults/<app>/<arquivo>. O deploy nunca os copia
@@ -218,11 +221,52 @@ seed_generated() {
     done
 }
 
+pull_home_file() {
+    local name="$1"
+    local src="$HOME/$name"
+    local dst="$REPO_DIR/$name"
+
+    [[ -f "$src" ]] || { warn "Arquivo não encontrado, ignorando: $src"; return; }
+
+    if [[ "$DRY_RUN" -eq 1 ]]; then
+        log "Copiaria $src -> $dst"
+    else
+        cp -p "$src" "$dst"
+        log "Copiado: $name"
+    fi
+}
+
+push_home_file() {
+    local name="$1"
+    local src="$REPO_DIR/$name"
+    local dst="$HOME/$name"
+
+    [[ -f "$src" ]] || { warn "Arquivo não encontrado, ignorando: $src"; return; }
+
+    if [[ "$DRY_RUN" -eq 1 ]]; then
+        log "Copiaria $src -> $dst"
+        return
+    fi
+    prepare_backup_dir
+    mkdir -p "$BACKUP_ROOT/home"
+    [[ -f "$dst" ]] && cp -p "$dst" "$BACKUP_ROOT/home/$name"
+    cp -p "$src" "$dst"
+    log "Copiado: $name"
+}
+
 for target in "${TARGETS[@]}"; do
     if [[ "$MODE" == "pull" ]]; then
         pull_target "$target"
     else
         push_target "$target"
+    fi
+done
+
+for name in "${HOME_FILES[@]}"; do
+    if [[ "$MODE" == "pull" ]]; then
+        pull_home_file "$name"
+    else
+        push_home_file "$name"
     fi
 done
 

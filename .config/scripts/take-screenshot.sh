@@ -1,5 +1,5 @@
 #!/bin/bash
-BASE_DIR="$HOME/Imagens/Screenshots"
+BASE_DIR="$(xdg-user-dir PICTURES)/Screenshots"
 
 DATE=$(date +%d-%m-%Y)
 TIMESTAMP=$(date +%d%m%Y_%H%M%S)

@@ -23,7 +23,7 @@ if [[ -n ${sel_option:-} ]]; then
                 "$lock_cmd"
                 ;;
             "Suspender")
-                systemctl suspend
+                loginctl suspend
                 ;;
             "Sair")
                 # Encerra o compositor atual de forma limpa.
@@ -36,10 +36,10 @@ if [[ -n ${sel_option:-} ]]; then
                 fi
                 ;;
             "Reiniciar")
-                systemctl reboot
+                loginctl reboot
                 ;;
             "Desligar")
-                systemctl poweroff
+                loginctl poweroff
                 ;;
         esac
     fi

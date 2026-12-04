@@ -27,7 +27,7 @@ EOF
 fi
 
 # Defaults
-SCREENREC_SAVE_DIR=${SCREENREC_SAVE_DIR:-"$HOME/Vídeos"}
+SCREENREC_SAVE_DIR=${SCREENREC_SAVE_DIR:-"$(xdg-user-dir VIDEOS)"}
 REC_COMMAND=${REC_COMMAND:-"wl-screenrec"}
 REC_OPTS=${REC_OPTS:-"--max-fps 60"}
 

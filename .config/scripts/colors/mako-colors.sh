@@ -87,6 +87,10 @@ border-color=${color1}
 background-color=${color0}
 text-color=${color7}
 border-color=${color1}
+
+# Modo "não perturbe": ativado por SUPER,k e durante o bloqueio (lock.sh).
+[mode=do-not-disturb]
+invisible=1
 EOF
 
 # Recarrega o mako

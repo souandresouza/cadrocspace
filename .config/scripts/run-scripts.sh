@@ -61,7 +61,7 @@ run_color() {
     "$script" || echo "run-scripts: aviso: ${name}-colors.sh falhou" >&2
 }
 
-apps=(cava cadroc sddm fastfetch fuzzel kitty mango swaylock swaync waybar zathura)
+apps=(cava cadroc sddm fastfetch fuzzel kitty mango swaylock waybar zathura)
 
 # Alguns renderizadores aproveitam o wallpaper atual (ex.: sddm-colors.sh
 # sugere o fundo da tela de login).
@@ -78,7 +78,7 @@ fi
 if command -v makoctl >/dev/null 2>&1; then
     run_color mako
 fi
-if command -v wal-telegram >/dev/null 2>&1 || pacman -Q wal-telegram-git >/dev/null 2>&1; then
+if command -v wal-telegram >/dev/null 2>&1; then
     run_color telegram
 fi
 

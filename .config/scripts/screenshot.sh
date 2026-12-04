@@ -2,15 +2,16 @@
 set -euo pipefail
 
 # ========= CONFIG =========
-BASE_DIR="$HOME/Imagens/Screenshots"
+BASE_DIR="$(xdg-user-dir PICTURES)/Screenshots"
 
 DATE=$(date +%d-%m-%Y)
 TIMESTAMP=$(date +%d%m%Y_%H%M%S)
 
 DIR="$BASE_DIR/$DATE"
 
-# Modelos do tesseract baixados fora do pacman ficam aqui; se os pacotes
-# tesseract-data-* estiverem instalados, o script prefere /usr/share/tessdata.
+# Modelos do tesseract baixados fora do gerenciador de pacotes ficam aqui; se
+# os pacotes tesseract-ocr-por/eng estiverem instalados, o script prefere
+# /usr/share/tessdata.
 TESSDATA_USER="$HOME/.local/share/tesseract/tessdata"
 
 # ========= DETECT COMPOSITOR =========
@@ -201,7 +202,7 @@ case "${1:-}" in
       elif LANGS=$(ocr_langs "$TESSDATA_USER"); then
         TESSDATA_ARGS=(--tessdata-dir "$TESSDATA_USER")
       else
-        notify_error "OCR" "Sem modelos do tesseract (instale tesseract-data-por e tesseract-data-eng)"
+        notify_error "OCR" "Sem modelos do tesseract (instale tesseract-ocr-por e tesseract-ocr-eng)"
         exit 1
       fi
     fi
