@@ -3,12 +3,14 @@
 # This script records the screen (and audio) and manages the whole lifecycle.
 #
 # Two engines are available:
-#   wl-screenrec  (default) - 3 audio modes: Only Sound, Micro and Sound, No Sound
-#   gpu-screen-recorder (--gpu) - hardware encoder, used for games/CPU-heavy apps
+#   gpu-screen-recorder (default) - hardware encoder; áudio via GPU_OPTS (-a ...)
+#   wl-screenrec (--wl-screenrec) - 3 audio modes: Only Sound, Micro and Sound, No Sound
 #
-# Without arguments it toggles: starts recording, or stops the active one.
+# Without arguments it toggles: starts recording (gpu-screen-recorder), or stops
+# the active one.
 # Options:
-#   --gpu            Start with gpu-screen-recorder instead of wl-screenrec
+#   --gpu            Start with gpu-screen-recorder (padrão, mantido por compatibilidade)
+#   --wl-screenrec   Use wl-screenrec instead (3 modos de áudio)
 #   -h, --help       Show this help message
 
 # Load configurations
@@ -16,11 +18,12 @@
 
 if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
     cat <<'EOF'
-Usage: record.sh [--gpu]
+Usage: record.sh [--gpu|--wl-screenrec]
 Record the screen with audio, or stop the recording that is running.
 
 Options:
-    --gpu            Use gpu-screen-recorder (hardware encoder) instead of wl-screenrec
+    --gpu            Use gpu-screen-recorder (hardware encoder, default)
+    --wl-screenrec   Use wl-screenrec instead (3 audio modes)
     -h, --help       Show this help message
 EOF
     exit 0
@@ -47,16 +50,16 @@ debug_log() {
 }
 
 # Dependency checks (o motor gpu não precisa de pactl/wl-screenrec)
-if [[ "${1:-}" == "--gpu" ]]; then
-    command -v gpu-screen-recorder &> /dev/null || {
-        notify-send -u critical "Recording System" "gpu-screen-recorder não encontrado!" -i dialog-error
-        exit 1
-    }
-else
+if [[ "${1:-}" == "--wl-screenrec" ]]; then
     if ! command -v "$REC_COMMAND" &> /dev/null || ! command -v pactl &> /dev/null; then
         notify-send -u critical "Recording System" "Dependências ausentes ($REC_COMMAND ou pactl)!" -i dialog-error
         exit 1
     fi
+else
+    command -v gpu-screen-recorder &> /dev/null || {
+        notify-send -u critical "Recording System" "gpu-screen-recorder não encontrado!" -i dialog-error
+        exit 1
+    }
 fi
 
 mkdir -p "$SCREENREC_SAVE_DIR"
@@ -321,7 +324,7 @@ gpu_start_recording() {
     mkdir -p "$GPU_RECORD_DIR"
     filename="Screen_recording_$(date +"%d%m%Y_%H%M%S").mkv"
     echo "$filename" > "$GPU_TEMP_FILE"
-    notify-send "Recording" "Iniciada —.super+shift+F11 para parar" -t 2000
+    notify-send "Recording" "Iniciada — SUPER+SHIFT+g para parar" -t 2000
 
     # shellcheck disable=SC2086
     setsid -f gpu-screen-recorder $GPU_OPTS -o "$GPU_RECORD_DIR/$filename" </dev/null >>/tmp/gpu-screen-recorder.log 2>&1
@@ -364,8 +367,8 @@ fi
 
 if [ -f "$PID_FILE" ]; then
     stop_recording
-elif [[ "${1:-}" == "--gpu" ]]; then
-    gpu_start_recording
-else
+elif [[ "${1:-}" == "--wl-screenrec" ]]; then
     start_recording
+else
+    gpu_start_recording
 fi
